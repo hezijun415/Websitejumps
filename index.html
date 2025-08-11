@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网址跳转工具</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            body { background: #1a202c; }
+            .card { background: #2d3748; border-color: #4a5568; }
+            .input-box { background: #4a5568; }
+            input { color: #f7fafc; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center bg-gray-100 p-4">
+    <div class="w-full max-w-md">
+        <div class="card bg-white rounded-lg shadow-md overflow-hidden p-6 border border-gray-200">
+            <h1 class="text-xl font-semibold text-center mb-4 text-gray-800">网址跳转</h1>
+            
+            <div class="input-box mb-4 bg-gray-50 rounded-md p-2 flex items-center">
+                <svg class="w-5 h-5 text-gray-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
+                </svg>
+                <input id="urlInput" type="url" 
+                       class="flex-1 bg-transparent outline-none text-gray-700 placeholder-gray-400" 
+                       placeholder="输入完整网址"
+                       autocomplete="off">
+            </div>
+            
+            <button id="redirectBtn" class="w-full py-2 px-4 bg-blue-600 hover:bg-blue-700 text-white rounded-md transition">
+                立即跳转
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlInput = document.getElementById('urlInput');
+            const redirectBtn = document.getElementById('redirectBtn');
+            
+            const redirect = () => {
+                let url = urlInput.value.trim();
+                if (!url) return;
+                
+                if (!/^https?:\/\//i.test(url)) {
+                    url = 'https://' + url;
+                }
+                
+                try {
+                    new URL(url);
+                    window.location.href = url;
+                } catch {
+                    alert('请输入有效的网址');
+                }
+            };
+            
+            redirectBtn.addEventListener('click', redirect);
+            urlInput.addEventListener('keypress', (e) => e.key === 'Enter' && redirect());
+        });
+    </script>
+</body>
+</html>
+<code_end>
